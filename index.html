@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Shop Amor & Patas | Cuidado, carinho e bem-estar para seu pet</title>
+  <meta name="description" content="Site institucional para pet shop com página inicial, sobre, áreas de atendimento, contato com WhatsApp e localização no Google Maps. Layout responsivo, moderno e rápido." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ff7f50" />
+  <style>
+    :root {
+      --primary: #ff7f50;
+      --primary-dark: #e96f42;
+      --secondary: #fff5ef;
+      --text: #222222;
+      --muted: #666666;
+      --white: #ffffff;
+      --border: #f1ddd3;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+      --max-width: 1180px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fffaf7 0%, #ffffff 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo strong {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .logo span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .menu a:hover {
+      color: var(--primary-dark);
+    }
+
+    .btn,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 84px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .hero-list li {
+      padding-left: 20px;
+      position: relative;
+      color: var(--muted);
+    }
+
+    .hero-list li::before {
+      content: "🐾";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .panel li {
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .panel li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .contact-list div {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-list div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .map-wrap {
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      min-height: 380px;
+      background: #f8f8f8;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      border: 0;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #ff925f, #ff7f50);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box p {
+      margin-top: 8px;
+      color: rgba(255,255,255,0.9);
+      max-width: 700px;
+    }
+
+    .footer {
+      padding: 30px 0 42px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-content {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .cards,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        position: absolute;
+        top: 78px;
+        right: 4%;
+        width: min(92vw, 320px);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .desktop-whatsapp {
+        display: none;
+      }
+
+      .cta-box,
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#inicio" class="logo" aria-label="Página inicial do Pet Shop Amor e Patas">
+        <strong>Pet Shop Amor & Patas</strong>
+        <span>Cuidado e carinho para o seu melhor amigo</span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+      <nav>
+        <ul class="menu" id="menu">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#atendimento">Áreas de atendimento</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn desktop-whatsapp" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Site simples, bonito e responsivo</span>
+          <h1>Um pet shop moderno, acolhedor e pronto para atender online.</h1>
+          <p>
+            Este layout foi criado para apresentar o pet shop de forma clara, profissional e agradável,
+            com foco em carregamento rápido, fácil edição e ótima experiência no celular e no computador.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/5500000000000" class="btn" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            <a href="#sobre" class="btn-outline">Conhecer o pet shop</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>O que este site entrega</h2>
+          <p>Estrutura pensada para atrair clientes e facilitar o contato com o pet shop.</p>
+          <ul class="hero-list">
+            <li>Página inicial com destaque para o negócio</li>
+            <li>Seção sobre o pet shop</li>
+            <li>Áreas de atendimento</li>
+            <li>Contato com botão para WhatsApp</li>
+            <li>Mapa com localização</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <h2 class="section-title">Sobre o pet shop</h2>
+        <p class="section-text">
+          O Pet Shop Amor & Patas oferece atendimento com carinho, responsabilidade e atenção aos detalhes,
+          criando uma experiência acolhedora para tutores e pets. Aqui, cada animal recebe cuidado especial.
+        </p>
+
+        <div class="about-grid">
+          <div class="panel">
+            <h3>Nosso propósito</h3>
+            <p>
+              Cuidar do bem-estar dos animais com dedicação, oferecendo um ambiente confiável,
+              acolhedor e preparado para atender com qualidade.
+            </p>
+            <ul>
+              <li>Atendimento humanizado</li>
+              <li>Ambiente limpo e organizado</li>
+              <li>Facilidade de contato online</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Por que escolher nosso pet shop</h3>
+            <p>
+              O site apresenta um negócio moderno e confiável, ideal para fortalecer a presença digital
+              e facilitar que novos clientes encontrem o pet shop rapidamente.
+            </p>
+            <ul>
+              <li>Visual limpo e atual</li>
+              <li>Site fácil de editar no futuro</li>
+              <li>Estrutura leve e rápida</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atendimento">
+      <div class="container">
+        <h2 class="section-title">Áreas de atendimento</h2>
+        <p class="section-text">
+          Você pode adaptar esta parte conforme os serviços reais do pet shop. Aqui está uma base pronta e bonita para usar.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Banho e tosa</h3>
+            <p>Serviços de higiene e estética para manter seu pet limpo, confortável e com aparência sempre bonita.</p>
+          </article>
+
+          <article class="card">
+            <h3>Venda de produtos</h3>
+            <p>Espaço para destacar rações, acessórios, brinquedos, medicamentos e itens de cuidados diários.</p>
+          </article>
+
+          <article class="card">
+            <h3>Atendimento e orientação</h3>
+            <p>Canal direto para tirar dúvidas, agendar serviços e orientar os tutores sobre os cuidados com seus pets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Um site bonito e prático para seu pet shop crescer online</h2>
+            <p>
+              Com design moderno, navegação simples e foco em contato rápido, esta estrutura ajuda a transmitir confiança e profissionalismo.
+            </p>
+          </div>
+          <a href="#contato" class="btn" style="background:#fff;color:#e96f42;">Solicitar informações</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <h2 class="section-title">Contato</h2>
+        <p class="section-text">
+          Atualize os dados abaixo com as informações reais do pet shop antes de publicar.
+        </p>
+
+        <div class="contact-grid">
+          <div class="panel">
+            <h3>Fale com a equipe</h3>
+            <div class="contact-list">
+              <div>
+                <strong>WhatsApp</strong>
+                <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">(00) 00000-0000</a></p>
+              </div>
+              <div>
+                <strong>Telefone</strong>
+                <p>(00) 0000-0000</p>
+              </div>
+              <div>
+                <strong>E-mail</strong>
+                <p>contato@amorepatas.com.br</p>
+              </div>
+              <div>
+                <strong>Horário de atendimento</strong>
+                <p>Segunda a sábado, das 08h às 18h</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Atendimento rápido</h3>
+            <p>
+              O botão abaixo leva o cliente diretamente para o WhatsApp, facilitando agendamentos e atendimento imediato.
+            </p>
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:14px;">
+              <a href="https://wa.me/5500000000000" class="btn" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+              <a href="#localizacao" class="btn-outline">Ver localização</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="localizacao">
+      <div class="container">
+        <h2 class="section-title">Localização</h2>
+        <p class="section-text">
+          Substitua o mapa abaixo pelo endereço real do pet shop no Google Maps.
+        </p>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=Belo%20Horizonte%20MG&z=13&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa com localização do pet shop">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Pet Shop Amor & Patas. Todos os direitos reservados.</p>
+      <p>Site responsivo, leve e fácil de editar.</p>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const menu = document.getElementById('menu');
+
+    mobileToggle.addEventListener('click', () => {
+      const active = menu.classList.toggle('active');
+      mobileToggle.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
